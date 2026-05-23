@@ -1,0 +1,174 @@
+:root {
+  --bg: #000;
+  --fg: #ffe98a;
+  --accent: #ffcc00;
+  --wall: #1f3df5;
+  --muted: #8a8a8a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Press Start 2P", "Courier New", monospace;
+  height: 100%;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.game-wrap {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 12px 24px;
+  gap: 12px;
+}
+
+.hud {
+  display: flex;
+  gap: 24px;
+  width: 100%;
+  max-width: 448px;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.hud-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.hud .label {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.hud span:not(.label) {
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 448px;
+  aspect-ratio: 448 / 496;
+  border: 2px solid #111;
+  border-radius: 4px;
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(31, 61, 245, 0.25);
+}
+
+#game {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 16px;
+  gap: 18px;
+  transition: opacity 0.25s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay .title {
+  font-size: 32px;
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-shadow: 0 0 20px rgba(255, 204, 0, 0.55);
+}
+
+.overlay p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.overlay .controls {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.touch-controls {
+  display: none;
+  width: 100%;
+  max-width: 240px;
+  height: 180px;
+  position: relative;
+  margin-top: 8px;
+}
+
+.touch-controls .dpad {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  background: rgba(255, 204, 0, 0.08);
+  color: var(--accent);
+  font-size: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.touch-controls .dpad:active {
+  background: rgba(255, 204, 0, 0.25);
+}
+
+.touch-controls .up {
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+}
+.touch-controls .down {
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+}
+.touch-controls .left {
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.touch-controls .right {
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .touch-controls {
+    display: block;
+  }
+}

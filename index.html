@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pac-Man</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="game-wrap">
+      <header class="hud">
+        <div class="hud-item">
+          <span class="label">Score</span>
+          <span id="score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">High</span>
+          <span id="high-score">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">Lives</span>
+          <span id="lives">3</span>
+        </div>
+        <div class="hud-item">
+          <span class="label">Level</span>
+          <span id="level">1</span>
+        </div>
+      </header>
+
+      <div class="canvas-wrap">
+        <canvas id="game" width="448" height="496"></canvas>
+        <div id="overlay" class="overlay">
+          <h1 class="title">PAC-MAN</h1>
+          <p id="overlay-msg">Press SPACE or tap to start</p>
+          <p class="controls">
+            Move: Arrow Keys / WASD &middot; Pause: P
+          </p>
+        </div>
+      </div>
+
+      <div class="touch-controls" aria-hidden="true">
+        <button class="dpad up" data-dir="up">&#9650;</button>
+        <button class="dpad left" data-dir="left">&#9664;</button>
+        <button class="dpad right" data-dir="right">&#9654;</button>
+        <button class="dpad down" data-dir="down">&#9660;</button>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>
